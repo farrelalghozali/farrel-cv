@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "certificate": {
+      "title": "Certificate",
+      "description": "A certification or credential achieved",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "issuer": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "credentialId": { "type": "string" },
+        "verificationUrl": { "type": "string" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["title", "issuer", "date", "category"]
+    },
+    "skill": {
+      "title": "Skill",
+      "description": "A professional skill and its proficiency level",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "level": { "type": "number" }
+      },
+      "required": ["name", "category", "level"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "A portfolio project showing work",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "image": { "type": "string" },
+        "link": { "type": "string" },
+        "github": { "type": "string" },
+        "status": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["title", "category", "tags", "image"]
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "User profile text descriptions for the portfolio",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "categoryLabel": { "type": "string" },
+        "title": { "type": "string" },
+        "intro": { "type": "string" },
+        "aboutHeader": { "type": "string" },
+        "aboutSubHeader": { "type": "string" },
+        "aboutPara1": { "type": "string" },
+        "aboutPara2": { "type": "string" },
+        "aboutPara3": { "type": "string" }
+      },
+      "required": [
+        "name",
+        "categoryLabel",
+        "title",
+        "intro",
+        "aboutHeader",
+        "aboutSubHeader",
+        "aboutPara1",
+        "aboutPara2",
+        "aboutPara3"
+      ]
+    }
+  },
+  "firestore": {
+    "certificates": {
+      "schema": "#/entities/certificate",
+      "description": "List of professional certificates"
+    },
+    "skills": {
+      "schema": "#/entities/skill",
+      "description": "List of technical and soft skills"
+    },
+    "projects": {
+      "schema": "#/entities/project",
+      "description": "List of portfolio projects"
+    },
+    "profile": {
+      "schema": "#/entities/profile",
+      "description": "User profile text descriptions"
+    }
+  }
+}
