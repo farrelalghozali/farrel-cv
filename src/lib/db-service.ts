@@ -44,12 +44,12 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid || null,
-      email: auth.currentUser?.email || null,
-      emailVerified: auth.currentUser?.emailVerified || null,
-      isAnonymous: auth.currentUser?.isAnonymous || null,
-      tenantId: auth.currentUser?.tenantId || null,
-      providerInfo: auth.currentUser?.providerData?.map(provider => ({
+      userId: auth?.currentUser?.uid || null,
+      email: auth?.currentUser?.email || null,
+      emailVerified: auth?.currentUser?.emailVerified || null,
+      isAnonymous: auth?.currentUser?.isAnonymous || null,
+      tenantId: auth?.currentUser?.tenantId || null,
+      providerInfo: auth?.currentUser?.providerData?.map(provider => ({
         providerId: provider.providerId,
         email: provider.email,
       })) || []
@@ -63,6 +63,7 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
 
 // Helper to check if a collection is empty and seed it if so
 export async function seedDatabaseIfEmpty() {
+  if (!db) return;
   try {
     // 1. Certificates
     const certsRef = collection(db, 'certificates');
@@ -109,13 +110,14 @@ export async function seedDatabaseIfEmpty() {
 
 // === Certificates Service ===
 export async function getCertificates(): Promise<Certificate[]> {
+  if (!db) return certificatesData;
   const path = 'certificates';
   try {
     const certsRef = collection(db, path);
     const certsSnap = await getDocs(certsRef);
     if (certsSnap.empty) {
       // Only seed if user is the admin to avoid permission issues for guests
-      if (auth.currentUser?.email === 'farelalghozali46@gmail.com') {
+      if (auth?.currentUser?.email === 'farelalghozali46@gmail.com') {
         try {
           await seedDatabaseIfEmpty();
           const freshSnap = await getDocs(certsRef);
@@ -134,6 +136,7 @@ export async function getCertificates(): Promise<Certificate[]> {
 }
 
 export async function saveCertificate(cert: Certificate): Promise<void> {
+  if (!db) return;
   const path = `certificates/${cert.id}`;
   try {
     const docRef = doc(db, 'certificates', cert.id);
@@ -144,6 +147,7 @@ export async function saveCertificate(cert: Certificate): Promise<void> {
 }
 
 export async function removeCertificate(id: string): Promise<void> {
+  if (!db) return;
   const path = `certificates/${id}`;
   try {
     const docRef = doc(db, 'certificates', id);
@@ -155,12 +159,13 @@ export async function removeCertificate(id: string): Promise<void> {
 
 // === Skills Service ===
 export async function getSkills(): Promise<Skill[]> {
+  if (!db) return skillsData;
   const path = 'skills';
   try {
     const skillsRef = collection(db, path);
     const skillsSnap = await getDocs(skillsRef);
     if (skillsSnap.empty) {
-      if (auth.currentUser?.email === 'farelalghozali46@gmail.com') {
+      if (auth?.currentUser?.email === 'farelalghozali46@gmail.com') {
         try {
           await seedDatabaseIfEmpty();
           const freshSnap = await getDocs(skillsRef);
@@ -179,6 +184,7 @@ export async function getSkills(): Promise<Skill[]> {
 }
 
 export async function saveSkill(skill: Skill, originalName?: string): Promise<void> {
+  if (!db) return;
   const newId = skill.name.replace(/[^a-zA-Z0-9]/g, '_');
   const path = `skills/${newId}`;
   try {
@@ -193,6 +199,7 @@ export async function saveSkill(skill: Skill, originalName?: string): Promise<vo
 }
 
 export async function removeSkill(name: string): Promise<void> {
+  if (!db) return;
   const skillId = name.replace(/[^a-zA-Z0-9]/g, '_');
   const path = `skills/${skillId}`;
   try {
@@ -205,12 +212,13 @@ export async function removeSkill(name: string): Promise<void> {
 
 // === Projects Service ===
 export async function getProjects(): Promise<Project[]> {
+  if (!db) return projectsData;
   const path = 'projects';
   try {
     const projectsRef = collection(db, path);
     const projectsSnap = await getDocs(projectsRef);
     if (projectsSnap.empty) {
-      if (auth.currentUser?.email === 'farelalghozali46@gmail.com') {
+      if (auth?.currentUser?.email === 'farelalghozali46@gmail.com') {
         try {
           await seedDatabaseIfEmpty();
           const freshSnap = await getDocs(projectsRef);
@@ -229,6 +237,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function saveProject(project: Project): Promise<void> {
+  if (!db) return;
   const path = `projects/${project.id}`;
   try {
     const docRef = doc(db, 'projects', project.id);
@@ -239,6 +248,7 @@ export async function saveProject(project: Project): Promise<void> {
 }
 
 export async function removeProject(id: string): Promise<void> {
+  if (!db) return;
   const path = `projects/${id}`;
   try {
     const docRef = doc(db, 'projects', id);
@@ -250,12 +260,13 @@ export async function removeProject(id: string): Promise<void> {
 
 // === Profile Service ===
 export async function getProfile(): Promise<Profile> {
+  if (!db) return profileData;
   const path = 'profile/main';
   try {
     const docRef = doc(db, 'profile', 'main');
     const docSnap = await getDoc(docRef);
     if (!docSnap.exists()) {
-      if (auth.currentUser?.email === 'farelalghozali46@gmail.com') {
+      if (auth?.currentUser?.email === 'farelalghozali46@gmail.com') {
         try {
           await seedDatabaseIfEmpty();
           const freshSnap = await getDoc(docRef);
@@ -276,6 +287,7 @@ export async function getProfile(): Promise<Profile> {
 }
 
 export async function saveProfile(profile: Profile): Promise<void> {
+  if (!db) return;
   const path = 'profile/main';
   try {
     const docRef = doc(db, 'profile', 'main');

@@ -1,22 +1,36 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
-import { getStorage } from 'firebase/storage';
+import { initializeApp, FirebaseApp } from 'firebase/app';
+import { getFirestore, Firestore } from 'firebase/firestore';
+import { getAuth, Auth } from 'firebase/auth';
+import { getStorage, FirebaseStorage } from 'firebase/storage';
 import config from '../../firebase-applet-config.json';
 
-const app = initializeApp({
-  apiKey: config.apiKey,
-  authDomain: config.authDomain,
-  projectId: config.projectId,
-  storageBucket: config.storageBucket,
-  messagingSenderId: config.messagingSenderId,
-  appId: config.appId,
-});
+let app: FirebaseApp | null = null;
+let db: Firestore | null = null;
+let auth: Auth | null = null;
+let storage: FirebaseStorage | null = null;
 
-// Initialize Firestore with custom database ID if present, otherwise default
-export const db = config.firestoreDatabaseId 
-  ? getFirestore(app, config.firestoreDatabaseId)
-  : getFirestore(app);
+try {
+  if (config && config.apiKey) {
+    app = initializeApp({
+      apiKey: config.apiKey,
+      authDomain: config.authDomain,
+      projectId: config.projectId,
+      storageBucket: config.storageBucket,
+      messagingSenderId: config.messagingSenderId,
+      appId: config.appId,
+    });
 
-export const auth = getAuth(app);
-export const storage = getStorage(app);
+    db = config.firestoreDatabaseId 
+      ? getFirestore(app, config.firestoreDatabaseId)
+      : getFirestore(app);
+
+    auth = getAuth(app);
+    storage = getStorage(app);
+  } else {
+    console.warn('Firebase configuration is missing or invalid. Firebase services will be disabled.');
+  }
+} catch (error) {
+  console.error('Failed to initialize Firebase services:', error);
+}
+
+export { db, auth, storage };

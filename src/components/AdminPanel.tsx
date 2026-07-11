@@ -52,9 +52,14 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
 
   // Track auth state
   useEffect(() => {
+    if (!auth) {
+      setAuthError('Firebase Authentication tidak terkonfigurasi atau gagal diinisialisasi.');
+      setLoading(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser && currentUser.email !== 'farelalghozali46@gmail.com') {
-        await signOut(auth);
+        if (auth) await signOut(auth);
         setUser(null);
         setAuthError('Akses ditolak. Hanya akun farelalghozali46@gmail.com yang memiliki hak akses administrator.');
         setLoading(false);
@@ -91,6 +96,10 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
   };
 
   const handleGoogleLogin = async () => {
+    if (!auth) {
+      setAuthError('Firebase Authentication tidak terkonfigurasi atau gagal diinisialisasi.');
+      return;
+    }
     setAuthError('');
     setLoading(true);
     const provider = new GoogleAuthProvider();
@@ -98,7 +107,7 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
       const result = await signInWithPopup(auth, provider);
       const loggedUser = result.user;
       if (loggedUser.email !== 'farelalghozali46@gmail.com') {
-        await signOut(auth);
+        if (auth) await signOut(auth);
         setUser(null);
         setAuthError('Akses ditolak. Hanya akun farelalghozali46@gmail.com yang memiliki hak akses administrator.');
       }
@@ -111,6 +120,7 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
   };
 
   const handleLogout = async () => {
+    if (!auth) return;
     setLoading(true);
     try {
       await signOut(auth);
