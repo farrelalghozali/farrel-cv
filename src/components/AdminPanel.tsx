@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ImageUploader from './ImageUploader';
+import heroAvatar from '../assets/images/automation_hero_avatar_1783681900506.jpg';
 
 interface AdminPanelProps {
   onClose: () => void;
@@ -988,7 +989,7 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                           <div className="border border-slate-800/60 bg-slate-950/40 p-4 rounded-2xl">
                             <ImageUploader
-                              currentImageUrl={profileForm.avatarUrl || '/src/assets/images/automation_hero_avatar_1783681900506.jpg'}
+                              currentImageUrl={profileForm.avatarUrl || heroAvatar}
                               folderPath="profile"
                               onUploadComplete={(url) => setProfileForm({ ...profileForm, avatarUrl: url })}
                             />
@@ -1000,7 +1001,7 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
                               value={profileForm.avatarUrl || ''}
                               onChange={(e) => setProfileForm({ ...profileForm, avatarUrl: e.target.value })}
                               className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
-                              placeholder="/src/assets/images/automation_hero_avatar_1783681900506.jpg"
+                              placeholder={heroAvatar}
                             />
                           </div>
                         </div>

@@ -33,6 +33,7 @@ import AdminPanel from './components/AdminPanel';
 import { certificatesData, skillsData, projectsData, profileData } from './data';
 import { getCertificates, getSkills, getProjects, getProfile } from './lib/db-service';
 import { Certificate, Skill, Project, Profile } from './types';
+import heroAvatar from './assets/images/automation_hero_avatar_1783681900506.jpg';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
@@ -256,7 +257,7 @@ export default function App() {
               {/* Main Avatar Graphic Container */}
               <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 flex items-center justify-center shadow-2xl">
                 <img
-                  src={profile.avatarUrl || "/src/assets/images/automation_hero_avatar_1783681900506.jpg"}
+                  src={profile.avatarUrl || heroAvatar}
                   alt="Industrial Automation Art"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 select-none"
                   referrerPolicy="no-referrer"
