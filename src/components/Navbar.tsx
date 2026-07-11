@@ -71,7 +71,7 @@ export default function Navbar({ activeSection, setActiveSection, onAdminClick }
             </div>
             <div>
               <span className="font-display font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-                Farel Alghozali
+                Farrel Al Ghozali
               </span>
               <span className="hidden sm:block text-[10px] font-mono text-cyan-400 tracking-wider uppercase font-medium">
                 Industrial Automation Portfolio

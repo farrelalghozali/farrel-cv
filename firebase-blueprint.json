@@ -62,7 +62,8 @@
         "aboutSubHeader": { "type": "string" },
         "aboutPara1": { "type": "string" },
         "aboutPara2": { "type": "string" },
-        "aboutPara3": { "type": "string" }
+        "aboutPara3": { "type": "string" },
+        "avatarUrl": { "type": "string" }
       },
       "required": [
         "name",

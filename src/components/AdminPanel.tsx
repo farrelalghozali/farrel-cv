@@ -984,6 +984,28 @@ export default function AdminPanel({ onClose, onDataChange }: AdminPanelProps) {
                         </div>
 
                         <div className="h-[1px] w-full bg-slate-800/60 my-6" />
+                        <h4 className="text-xs font-mono text-cyan-400 uppercase font-bold tracking-wider mb-2">Gambar PLC Master Run (Hero Avatar)</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                          <div className="border border-slate-800/60 bg-slate-950/40 p-4 rounded-2xl">
+                            <ImageUploader
+                              currentImageUrl={profileForm.avatarUrl || '/src/assets/images/automation_hero_avatar_1783681900506.jpg'}
+                              folderPath="profile"
+                              onUploadComplete={(url) => setProfileForm({ ...profileForm, avatarUrl: url })}
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-mono text-slate-400 mb-1">URL Gambar Avatar (Manual / Cadangan)</label>
+                            <input
+                              type="text"
+                              value={profileForm.avatarUrl || ''}
+                              onChange={(e) => setProfileForm({ ...profileForm, avatarUrl: e.target.value })}
+                              className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono"
+                              placeholder="/src/assets/images/automation_hero_avatar_1783681900506.jpg"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="h-[1px] w-full bg-slate-800/60 my-6" />
                         <h4 className="text-xs font-mono text-cyan-400 uppercase font-bold tracking-wider">Bagian "Tentang Saya" (About Section)</h4>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

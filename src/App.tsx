@@ -17,7 +17,8 @@ import {
   ExternalLink,
   ChevronRight,
   ShieldCheck,
-  Check
+  Check,
+  MessageCircle
 } from 'lucide-react';
 
 // Components
@@ -255,27 +256,11 @@ export default function App() {
               {/* Main Avatar Graphic Container */}
               <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 flex items-center justify-center shadow-2xl">
                 <img
-                  src="/src/assets/images/automation_hero_avatar_1783681900506.jpg"
+                  src={profile.avatarUrl || "/src/assets/images/automation_hero_avatar_1783681900506.jpg"}
                   alt="Industrial Automation Art"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 select-none"
                   referrerPolicy="no-referrer"
                 />
-                
-                {/* HUD Details on Graphic overlay */}
-                <div className="absolute bottom-4 left-4 right-4 bg-slate-950/80 backdrop-blur-md border border-slate-800/80 p-3.5 rounded-xl flex items-center justify-between">
-                  <div className="flex items-center space-x-2.5">
-                    <div className="p-1.5 bg-cyan-950/60 text-cyan-400 rounded-lg">
-                      <Cpu className="h-4.5 w-4.5 animate-pulse" />
-                    </div>
-                    <div>
-                      <span className="block text-[11px] font-mono text-slate-400">HARDWARE CORE</span>
-                      <span className="block text-[12px] font-mono font-bold text-white uppercase tracking-wider">PLC_MASTER_RUN</span>
-                    </div>
-                  </div>
-                  <span className="text-[10px] font-mono text-emerald-400 font-semibold bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-800/30 animate-pulse">
-                    SYS_OK
-                  </span>
-                </div>
               </div>
             </div>
           </motion.div>
@@ -572,202 +557,64 @@ export default function App() {
             </h2>
             <div className="h-1 w-16 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-4 rounded-full" />
             <p className="text-slate-400 text-sm sm:text-base mt-4 max-w-xl mx-auto">
-              Ingin merancang panel industri, sistem kontrol PLC, atau merakit prototipe otomasi? Hubungi saya untuk konsultasi teknis gratis.
+              Ingin merancang panel industri, sistem kontrol PLC, atau merakit prototipe otomasi? Hubungi saya secara langsung.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Centered Contact Cards Container */}
+          <div className="max-w-2xl mx-auto bg-slate-900/30 border border-slate-800/80 p-6 sm:p-10 rounded-3xl shadow-xl backdrop-blur-sm space-y-6 text-center">
+            <h3 className="font-display font-semibold text-2xl text-white">
+              Hubungi Farrel Al Ghozali
+            </h3>
             
-            {/* Contact Details & Links (Left) */}
-            <div className="lg:col-span-5 space-y-6">
-              <h3 className="font-display font-semibold text-2xl text-white">
-                Informasi Kontak & Jaringan Sosial
-              </h3>
+            <p className="text-sm text-slate-400 leading-relaxed max-w-md mx-auto">
+              Silakan hubungi saya secara langsung melalui saluran komunikasi resmi di bawah ini. Saya akan merespons dengan cepat.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               
-              <p className="text-sm text-slate-400 leading-relaxed">
-                Anda juga dapat terhubung langsung dengan saya melalui kanal komunikasi resmi di bawah ini. Saya biasanya merespons dalam waktu 24 jam.
-              </p>
-
-              {/* Direct Info List */}
-              <div className="space-y-4 pt-2">
-                
-                {/* Email */}
-                <a
-                  href="mailto:farelalghozali46@gmail.com"
-                  className="flex items-center space-x-3.5 p-4 rounded-xl bg-slate-900/40 border border-slate-800/60 hover:border-cyan-500/40 hover:bg-slate-900/70 transition-all duration-300 group"
-                >
-                  <div className="p-2.5 bg-slate-800 text-cyan-400 rounded-lg group-hover:scale-110 group-hover:text-cyan-300 transition-all duration-300">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="block text-xs font-mono text-slate-500">EMAIL RESMI</span>
-                    <span className="block text-sm sm:text-base font-mono font-medium text-slate-200 group-hover:text-white transition-colors">
-                      farelalghozali46@gmail.com
-                    </span>
-                  </div>
-                </a>
-
-                {/* WhatsApp */}
-                <a
-                  href="https://wa.me/6281234567890" // Placeholder WA but standard format
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center space-x-3.5 p-4 rounded-xl bg-slate-900/40 border border-slate-800/60 hover:border-cyan-500/40 hover:bg-slate-900/70 transition-all duration-300 group"
-                >
-                  <div className="p-2.5 bg-slate-800 text-cyan-400 rounded-lg group-hover:scale-110 group-hover:text-cyan-300 transition-all duration-300">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="block text-xs font-mono text-slate-500">WHATSAPP / TELEGRAM</span>
-                    <span className="block text-sm sm:text-base font-mono font-medium text-slate-200 group-hover:text-white transition-colors">
-                      +62 812-3456-7890 (Tanya Teknis)
-                    </span>
-                  </div>
-                </a>
-              </div>
-
-              {/* Social Channels */}
-              <div className="pt-4">
-                <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block mb-3 font-semibold">
-                  Media Sosial & Akun Developer
-                </span>
-                <div className="flex space-x-3">
-                  {[
-                    { icon: Linkedin, label: 'LinkedIn', url: 'https://linkedin.com' },
-                    { icon: Github, label: 'GitHub', url: 'https://github.com' },
-                  ].map((social, index) => {
-                    const Icon = social.icon;
-                    return (
-                      <a
-                        key={index}
-                        href={social.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-3 bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 rounded-xl hover:scale-110 transition-all duration-300 shadow"
-                        title={social.label}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </a>
-                    );
-                  })}
+              {/* Email Card */}
+              <a
+                href="mailto:farrelalghozali01@gmail.com"
+                className="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-950/40 border border-slate-800/60 hover:border-cyan-500/40 hover:bg-slate-900/40 transition-all duration-300 group gap-3 text-center"
+              >
+                <div className="p-3 bg-slate-900 text-cyan-400 rounded-xl group-hover:scale-110 group-hover:text-cyan-300 transition-all duration-300">
+                  <Mail className="h-6 w-6" />
                 </div>
-              </div>
+                <div>
+                  <span className="block text-[10px] font-mono text-slate-500 tracking-wider uppercase font-bold">Email Resmi</span>
+                  <span className="block text-sm font-mono font-medium text-slate-200 mt-1 group-hover:text-white transition-colors break-all">
+                    farrelalghozali01@gmail.com
+                  </span>
+                </div>
+              </a>
 
-              {/* Verifications stamp */}
-              <div className="p-4 bg-slate-950 border border-slate-800/50 rounded-xl flex items-center space-x-3">
-                <ShieldCheck className="h-6 w-6 text-emerald-500 flex-shrink-0" />
-                <span className="text-xs font-mono text-slate-400 leading-snug">
-                  Enkripsi Formulir Terproteksi SSL. Seluruh pesan akan dikirim langsung ke tim monitoring internal Farel Alghozali.
-                </span>
-              </div>
+              {/* WhatsApp Card */}
+              <a
+                href="https://wa.me/62895603230922"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-950/40 border border-slate-800/60 hover:border-emerald-500/40 hover:bg-slate-900/40 transition-all duration-300 group gap-3 text-center"
+              >
+                <div className="p-3 bg-slate-900 text-emerald-400 rounded-xl group-hover:scale-110 group-hover:text-emerald-300 transition-all duration-300">
+                  <MessageCircle className="h-6 w-6" />
+                </div>
+                <div>
+                  <span className="block text-[10px] font-mono text-slate-500 tracking-wider uppercase font-bold">WhatsApp</span>
+                  <span className="block text-sm font-mono font-medium text-slate-200 mt-1 group-hover:text-white transition-colors">
+                    0895603230922
+                  </span>
+                </div>
+              </a>
+
             </div>
 
-            {/* Contact Form (Right) */}
-            <div className="lg:col-span-7 bg-slate-900/30 border border-slate-800/80 p-6 sm:p-8 rounded-3xl shadow-xl backdrop-blur-sm">
-              <form onSubmit={handleFormSubmit} className="space-y-5">
-                
-                {/* Name */}
-                <div>
-                  <label htmlFor="form-name" className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 font-semibold">
-                    Nama Lengkap <span className="text-cyan-500">*</span>
-                  </label>
-                  <input
-                    id="form-name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Masukkan nama Anda..."
-                    className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all font-sans text-sm"
-                  />
-                </div>
-
-                {/* Email */}
-                <div>
-                  <label htmlFor="form-email" className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 font-semibold">
-                    Alamat Email <span className="text-cyan-500">*</span>
-                  </label>
-                  <input
-                    id="form-email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="emailAnda@domain.com"
-                    className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all font-sans text-sm"
-                  />
-                </div>
-
-                {/* Subject */}
-                <div>
-                  <label htmlFor="form-subject" className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 font-semibold">
-                    Subjek Diskusi (Opsional)
-                  </label>
-                  <input
-                    id="form-subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="Misal: Penawaran Proyek Panel PLC"
-                    className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all font-sans text-sm"
-                  />
-                </div>
-
-                {/* Message */}
-                <div>
-                  <label htmlFor="form-message" className="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 font-semibold">
-                    Isi Pesan / Detail Proyek <span className="text-cyan-500">*</span>
-                  </label>
-                  <textarea
-                    id="form-message"
-                    rows={5}
-                    required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tuliskan spesifikasi sistem kontrol atau pesan Anda di sini..."
-                    className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/40 transition-all font-sans text-sm resize-none"
-                  />
-                </div>
-
-                {/* Submit Action */}
-                <button
-                  type="submit"
-                  id="form-submit-btn"
-                  disabled={isSubmitting}
-                  className="w-full py-3.5 px-6 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-display font-medium rounded-xl shadow-lg hover:shadow-cyan-500/20 hover:scale-[1.01] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center gap-2">
-                      <span className="h-4.5 w-4.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                      Mengirimkan Log Data...
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2">
-                      Kirim Pesan
-                      <Send className="h-4 w-4" />
-                    </span>
-                  )}
-                </button>
-
-                {/* Simulated Success Message banner */}
-                <AnimatePresence>
-                  {submitSuccess && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="p-4 bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 rounded-xl flex items-center space-x-3 shadow-md"
-                    >
-                      <Check className="h-5 w-5 flex-shrink-0 bg-emerald-500 text-emerald-950 rounded-full p-0.5" />
-                      <div>
-                        <span className="font-semibold block text-sm">Pesan Berhasil Dikirim!</span>
-                        <span className="text-xs text-emerald-400/80 block mt-0.5">Sistem berhasil memproses input data. Terima kasih telah menghubungi Farel Alghozali.</span>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-              </form>
+            {/* Verification Stamp */}
+            <div className="p-4 bg-slate-950 border border-slate-800/50 rounded-xl flex items-center space-x-3 text-left max-w-lg mx-auto">
+              <ShieldCheck className="h-6 w-6 text-emerald-500 flex-shrink-0" />
+              <span className="text-xs font-mono text-slate-400 leading-snug">
+                Seluruh komunikasi diarahkan langsung ke nomor dan kontak pribadi Farrel Al Ghozali secara aman dan terenkripsi.
+              </span>
             </div>
 
           </div>

@@ -38,5 +38,6 @@ export interface Profile {
   aboutPara1: string;
   aboutPara2: string;
   aboutPara3: string;
+  avatarUrl?: string;
 }
 

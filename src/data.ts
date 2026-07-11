@@ -1,7 +1,7 @@
 import { Certificate, Skill, Project, Profile } from './types';
 
 export const profileData: Profile = {
-  name: 'Farel Alghozali',
+  name: 'Farrel Al Ghozali',
   categoryLabel: 'Sistem Kontrol & Otomasi Industri',
   title: 'PLC & Industrial Automation Engineer',
   intro: 'Mewujudkan efisiensi industri melalui logika kontrol presisi, wiring panel PUIL terstandarisasi, dan desain antarmuka HMI/SCADA interaktif. Berpengalaman dalam menjuarai berbagai kompetisi otomasi industri nasional dan regional.',
@@ -9,7 +9,8 @@ export const profileData: Profile = {
   aboutSubHeader: 'Spesialis Otomasi dengan Dedikasi Mutu Tinggi',
   aboutPara1: 'Saya adalah seorang spesialis di bidang Otomasi Industri & Sistem Kontrol Elektrikal. Fokus saya terletak pada perancangan arsitektur logika PLC, integrasi antarmuka visual HMI/SCADA, serta implementasi kabel panel (wiring) industri yang sesuai dengan standardisasi nasional PUIL (Persyaratan Umum Instalasi Listrik).',
   aboutPara2: 'Dengan landasan kompetensi teknis yang kuat, saya telah dipercaya mewakili institusi dalam berbagai perlombaan prestisius. Di antaranya meraih Juara 1 PLC Competition FST Fest 2024 serta menyabet Juara 2 Industrial Control LKS Tingkat Provinsi Banten 2024.',
-  aboutPara3: 'Melalui pengalaman tersebut, saya terlatih menyusun kode program ladder/SFC yang optimal, melakukan troubleshooting perangkat keras listrik secara kilat di bawah tekanan, serta mengonfigurasi jaringan industri (Modbus TCP/RTU) untuk pelaporan data berbasis IoT Cloud.'
+  aboutPara3: 'Melalui pengalaman tersebut, saya terlatih menyusun kode program ladder/SFC yang optimal, melakukan troubleshooting perangkat keras listrik secara kilat di bawah tekanan, serta mengonfigurasi jaringan industri (Modbus TCP/RTU) untuk pelaporan data berbasis IoT Cloud.',
+  avatarUrl: '/src/assets/images/automation_hero_avatar_1783681900506.jpg'
 };
 
 
