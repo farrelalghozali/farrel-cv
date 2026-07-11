@@ -46,6 +46,27 @@ export default function App() {
   const [projects, setProjects] = useState<Project[]>(projectsData);
   const [profile, setProfile] = useState<Profile>(profileData);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [avatarClicks, setAvatarClicks] = useState(0);
+
+  const handleAvatarClick = () => {
+    setAvatarClicks(prev => {
+      const next = prev + 1;
+      if (next >= 5) {
+        setIsAdminOpen(true);
+        return 0;
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (avatarClicks > 0) {
+      const timer = setTimeout(() => {
+        setAvatarClicks(0);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [avatarClicks]);
 
   // Fetch Firestore data
   const loadPortfolioData = async () => {
@@ -255,7 +276,10 @@ export default function App() {
               <div className="absolute -inset-2 rounded-2xl border-2 border-cyan-500/10 pointer-events-none" />
 
               {/* Main Avatar Graphic Container */}
-              <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 flex items-center justify-center shadow-2xl">
+              <div 
+                onClick={handleAvatarClick}
+                className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-800 bg-slate-950 flex items-center justify-center shadow-2xl cursor-pointer active:scale-[0.98] transition-transform"
+              >
                 <img
                   src={profile.avatarUrl || heroAvatar}
                   alt="Industrial Automation Art"

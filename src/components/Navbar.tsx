@@ -107,15 +107,6 @@ export default function Navbar({ activeSection, setActiveSection, onAdminClick }
                 </button>
               );
             })}
-
-            <button
-              id="admin-login-btn"
-              onClick={onAdminClick}
-              className="ml-4 px-3.5 py-1.5 border border-cyan-800/60 hover:border-cyan-500 bg-cyan-950/20 text-cyan-400 hover:text-white rounded-lg text-xs font-mono font-bold transition-all duration-300 flex items-center gap-1.5 cursor-pointer"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Admin
-            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -159,18 +150,6 @@ export default function Navbar({ activeSection, setActiveSection, onAdminClick }
               </button>
             );
           })}
-
-          <button
-            id="mobile-admin-login-btn"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onAdminClick();
-            }}
-            className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left font-display text-base font-medium text-cyan-400 bg-cyan-950/20 border border-cyan-800/40"
-          >
-            <ShieldCheck className="h-5 w-5" />
-            <span>Admin Panel</span>
-          </button>
         </motion.div>
       )}
     </nav>
